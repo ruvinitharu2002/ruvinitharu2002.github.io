@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ruvini Tharushika — IT Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600;700&family=Courier+Prime&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:   #0d1b2a;
+  --navy2:  #162236;
+  --navy3:  #1e3050;
+  --gold:   #c9a84c;
+  --gold2:  #e8c87a;
+  --ivory:  #f7f3ec;
+  --ivory2: #ede7db;
+  --stone:  #9a9289;
+  --white:  #ffffff;
+  --line:   rgba(201,168,76,0.2);
+  --lora:   'Lora', serif;
+  --jost:   'Jost', sans-serif;
+  --mono:   'Courier Prime', monospace;
+  --ease:   cubic-bezier(0.4,0,0.2,1);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--jost);background:var(--ivory);color:var(--navy);line-height:1.75;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--navy)}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px}
+
+/* CURSOR */
+.cursor{width:10px;height:10px;border-radius:50%;background:var(--gold);position:fixed;z-index:9999;pointer-events:none;transform:translate(-50%,-50%);transition:width .2s,height .2s;mix-blend-mode:multiply}
+.cursor-ring{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--gold);position:fixed;z-index:9998;pointer-events:none;transform:translate(-50%,-50%);opacity:.5}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;align-items:center;justify-content:space-between;padding:1.3rem 5%;transition:all .4s}
+nav.solid{background:rgba(13,27,42,.97);backdrop-filter:blur(20px);box-shadow:0 1px 0 var(--line),0 8px 32px rgba(0,0,0,.3);padding:.9rem 5%}
+.nav-logo{font-family:var(--lora);font-size:1.25rem;color:var(--white);letter-spacing:.03em}
+.nav-logo b{color:var(--gold)}
+.nav-links{display:flex;align-items:center;gap:2.2rem}
+.nav-links a{font-family:var(--jost);font-size:.75rem;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:rgba(255,255,255,.6);transition:color .25s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.nav-links a:hover{color:var(--gold2)}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-cta{font-family:var(--jost);font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.6rem 1.5rem;border:1px solid var(--gold);border-radius:2px;color:var(--gold);transition:all .25s}
+.nav-cta:hover{background:var(--gold);color:var(--navy)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:600}
+.hamburger span{display:block;width:26px;height:2px;background:var(--white);transition:.3s}
+.mobile-menu{position:fixed;inset:0;background:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.5rem;z-index:550;opacity:0;pointer-events:none;transition:opacity .4s var(--ease)}
+.mobile-menu.open{opacity:1;pointer-events:all}
+.mobile-menu a{font-family:var(--lora);font-size:2rem;color:var(--ivory);transition:color .2s}
+.mobile-menu a:hover{color:var(--gold)}
+
+/* HERO */
+#home{min-height:100vh;background:var(--navy);display:flex;align-items:center;position:relative;overflow:hidden}
+.hero-geo{position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 70% 50%,rgba(201,168,76,.07),transparent),radial-gradient(ellipse 40% 60% at 15% 80%,rgba(201,168,76,.05),transparent)}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(201,168,76,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,.035) 1px,transparent 1px);background-size:64px 64px}
+.hero-inner{position:relative;z-index:2;max-width:1200px;margin:0 auto;width:100%;padding:8rem 5% 6rem;display:grid;grid-template-columns:1fr 400px;gap:4rem;align-items:center}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:.8rem;font-family:var(--mono);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:2rem;animation:fadeUp .9s var(--ease) both}
+.hero-eyebrow::before{content:'';width:36px;height:1px;background:var(--gold)}
+.hero-name{font-family:var(--lora);font-size:clamp(3rem,5.5vw,5.2rem);font-weight:700;line-height:1.05;letter-spacing:-.025em;color:var(--white);margin-bottom:1rem;animation:fadeUp .9s .1s var(--ease) both}
+.hero-name em{display:block;color:var(--gold);font-style:italic;font-weight:400}
+.hero-role{font-family:var(--jost);font-size:.97rem;font-weight:300;color:rgba(255,255,255,.5);letter-spacing:.03em;margin-bottom:1.8rem;animation:fadeUp .9s .18s var(--ease) both}
+.hero-tags{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:2.2rem;animation:fadeUp .9s .26s var(--ease) both}
+.hero-tag{font-family:var(--jost);font-size:.72rem;font-weight:500;letter-spacing:.05em;padding:.33rem .9rem;border:1px solid rgba(201,168,76,.3);border-radius:2px;color:rgba(255,255,255,.65);transition:all .25s}
+.hero-tag:hover{border-color:var(--gold);color:var(--gold)}
+.hero-intro{font-size:.94rem;font-weight:300;color:rgba(255,255,255,.48);max-width:520px;line-height:1.95;margin-bottom:1.2rem;animation:fadeUp .9s .34s var(--ease) both}
+.hero-location{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;color:rgba(255,255,255,.3);margin-bottom:2.8rem;animation:fadeUp .9s .38s var(--ease) both}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;animation:fadeUp .9s .44s var(--ease) both}
+.btn-gold{display:inline-flex;align-items:center;gap:.6rem;padding:.88rem 2rem;background:var(--gold);color:var(--navy);font-family:var(--jost);font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border-radius:2px;border:1px solid var(--gold);transition:all .3s;cursor:pointer}
+.btn-gold:hover{background:transparent;color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.btn-ghost{display:inline-flex;align-items:center;gap:.6rem;padding:.88rem 2rem;background:transparent;color:rgba(255,255,255,.65);font-family:var(--jost);font-size:.8rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;border-radius:2px;border:1px solid rgba(255,255,255,.18);transition:all .3s;cursor:pointer}
+.btn-ghost:hover{border-color:var(--white);color:var(--white)}
+
+/* Hero side panel */
+.hero-panel{display:flex;flex-direction:column;gap:1.1rem;animation:fadeUp .9s .28s var(--ease) both}
+.h-card{background:rgba(255,255,255,.04);border:1px solid rgba(201,168,76,.14);border-radius:4px;padding:1.5rem 1.7rem;position:relative;overflow:hidden;transition:border-color .3s,background .3s}
+.h-card:hover{border-color:rgba(201,168,76,.45);background:rgba(255,255,255,.065)}
+.h-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),transparent)}
+.h-lbl{font-family:var(--mono);font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem}
+.h-val{font-family:var(--lora);font-size:1rem;color:var(--white);line-height:1.4}
+.h-sub{font-size:.78rem;color:rgba(255,255,255,.4);font-family:var(--jost);margin-top:.3rem;font-weight:300}
+.h-div{width:100%;height:1px;background:linear-gradient(90deg,rgba(201,168,76,.25),transparent);margin:.2rem 0}
+
+/* SECTIONS */
+section{position:relative;z-index:1}
+.wrap{max-width:1200px;margin:0 auto;padding:6rem 5%}
+.s-label{font-family:var(--mono);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:.8rem;margin-bottom:1rem}
+.s-label::after{content:'';flex:1;max-width:56px;height:1px;background:var(--gold);opacity:.5}
+.s-title{font-family:var(--lora);font-size:clamp(2rem,3.5vw,2.8rem);font-weight:700;letter-spacing:-.025em;line-height:1.15;margin-bottom:3.5rem}
+.s-title em{font-style:italic;font-weight:400;color:var(--gold)}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .75s var(--ease),transform .75s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.rl{opacity:0;transform:translateX(-26px);transition:opacity .75s var(--ease),transform .75s var(--ease)}
+.rl.in{opacity:1;transform:none}
+
+/* ABOUT */
+#about{background:var(--ivory)}
+.about-grid{display:grid;grid-template-columns:300px 1fr;gap:5rem;align-items:start}
+.portrait-wrap{position:relative}
+.portrait-corner{position:absolute;width:56px;height:56px}
+.pc-tr{top:-10px;right:-10px;border-top:2.5px solid var(--gold);border-right:2.5px solid var(--gold)}
+.pc-bl{bottom:-10px;left:-10px;border-bottom:2.5px solid var(--gold);border-left:2.5px solid var(--gold)}
+.portrait-box{aspect-ratio:3/4;background:linear-gradient(155deg,var(--navy2),var(--navy));border-radius:3px;display:flex;align-items:center;justify-content:center;font-family:var(--lora);font-size:5rem;font-style:italic;color:var(--gold);opacity:.35;border:1px solid rgba(201,168,76,.2)}
+.portrait-cap{margin-top:1.1rem;font-family:var(--mono);font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;color:var(--stone);text-align:center}
+.about-body p{font-size:.95rem;font-weight:300;color:#3d3830;margin-bottom:1.3rem;line-height:1.95}
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.5rem}
+.stat{border-top:2px solid var(--gold);padding-top:1rem}
+.stat-n{font-family:var(--lora);font-size:2.2rem;font-weight:700;color:var(--navy);line-height:1;margin-bottom:.3rem}
+.stat-l{font-size:.76rem;font-weight:600;letter-spacing:.07em;color:var(--stone);text-transform:uppercase}
+
+/* EDUCATION */
+#education{background:var(--navy)}
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+.edu-card{background:rgba(255,255,255,.04);border:1px solid rgba(201,168,76,.13);border-radius:4px;padding:2rem;position:relative;overflow:hidden;transition:border-color .3s,background .3s,transform .3s}
+.edu-card:hover{border-color:rgba(201,168,76,.5);background:rgba(255,255,255,.065);transform:translateY(-4px)}
+.edu-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),transparent);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.edu-card:hover::after{transform:scaleX(1)}
+.edu-yr{font-family:var(--mono);font-size:.67rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:.8rem}
+.edu-inst{font-family:var(--lora);font-size:1.15rem;font-weight:600;color:var(--white);line-height:1.3;margin-bottom:.4rem}
+.edu-deg{font-size:.87rem;font-weight:300;color:rgba(255,255,255,.5);margin-bottom:.6rem}
+.edu-note{font-family:var(--mono);font-size:.7rem;color:var(--gold);opacity:.75;letter-spacing:.05em}
+
+/* SKILLS */
+#skills{background:var(--ivory2)}
+.skills-cols{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem}
+.sg{margin-bottom:2.5rem}
+.sg-title{font-family:var(--lora);font-size:1.05rem;font-weight:600;margin-bottom:1.5rem;display:flex;align-items:center;gap:.8rem}
+.sg-title::after{content:'';flex:1;height:1px;background:rgba(201,168,76,.3)}
+.sk-row{margin-bottom:1.1rem}
+.sk-meta{display:flex;justify-content:space-between;font-size:.8rem;font-weight:500;color:var(--navy);margin-bottom:.4rem;letter-spacing:.01em}
+.sk-track{height:3px;background:rgba(13,27,42,.1);border-radius:2px;overflow:hidden}
+.sk-bar{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:2px;width:0;transition:width 1.4s cubic-bezier(.4,0,.2,1)}
+.soft-cloud{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.5rem}
+.soft-pill{font-size:.77rem;font-weight:500;padding:.38rem 1rem;border:1px solid rgba(13,27,42,.14);border-radius:2px;color:var(--navy);background:var(--ivory);transition:all .25s;cursor:default}
+.soft-pill:hover{background:var(--navy);color:var(--gold);border-color:var(--navy)}
+
+/* PROJECTS */
+#projects{background:var(--ivory)}
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.proj-card{background:var(--white);border:1px solid rgba(13,27,42,.08);border-radius:4px;padding:1.8rem;transition:transform .3s var(--ease),box-shadow .3s var(--ease);display:flex;flex-direction:column;position:relative;overflow:hidden}
+.proj-card:hover{transform:translateY(-8px);box-shadow:0 20px 60px rgba(13,27,42,.12)}
+.proj-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold2));transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.proj-card:hover::before{transform:scaleX(1)}
+.proj-num{font-family:var(--lora);font-size:2.8rem;font-weight:700;font-style:italic;color:rgba(201,168,76,.11);line-height:1;margin-bottom:.4rem}
+.proj-date{font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:.7rem}
+.proj-title{font-family:var(--lora);font-size:1.05rem;font-weight:600;color:var(--navy);line-height:1.35;margin-bottom:.8rem}
+.proj-desc{font-size:.84rem;font-weight:300;color:var(--stone);line-height:1.8;margin-bottom:.9rem;flex:1}
+.proj-pts{margin-bottom:1.2rem}
+.proj-pts li{font-size:.79rem;color:#4a4540;padding:.2rem 0 .2rem 1rem;position:relative}
+.proj-pts li::before{content:'—';position:absolute;left:0;color:var(--gold);font-size:.7rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:auto}
+.chip{font-family:var(--jost);font-size:.67rem;font-weight:700;letter-spacing:.06em;padding:.22rem .7rem;background:rgba(201,168,76,.1);color:#7a5f1a;border-radius:2px}
+.proj-footer{display:flex;align-items:center;justify-content:space-between;margin-top:1.1rem;padding-top:1rem;border-top:1px solid rgba(13,27,42,.07)}
+.proj-link{display:inline-flex;align-items:center;gap:.4rem;font-family:var(--jost);font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--gold);transition:gap .25s,color .2s}
+.proj-link:hover{gap:.7rem;color:#a07a28}
+.proj-link svg{flex-shrink:0;transition:transform .25s}
+.proj-link:hover svg{transform:translateX(3px)}
+.proj-all-wrap{text-align:center;margin-top:3rem}
+.proj-all-btn{display:inline-flex;align-items:center;gap:.7rem;padding:.9rem 2.2rem;border:1.5px solid var(--gold);border-radius:2px;font-family:var(--jost);font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);transition:all .3s}
+.proj-all-btn:hover{background:var(--gold);color:var(--navy)}
+
+/* CERTS */
+#certifications{background:var(--navy)}
+.cert-sh{font-family:var(--jost);font-size:.7rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:2.5rem 0 1rem;display:flex;align-items:center;gap:.8rem}
+.cert-sh::after{content:'';flex:1;height:1px;background:rgba(201,168,76,.22)}
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem}
+.cert-card{background:rgba(255,255,255,.04);border:1px solid rgba(201,168,76,.12);border-radius:4px;padding:1.15rem 1.4rem;display:flex;align-items:center;gap:1rem;transition:all .25s}
+.cert-card:hover{background:rgba(255,255,255,.07);border-color:rgba(201,168,76,.45);transform:translateX(4px)}
+.cert-ico{width:38px;height:38px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.ci-a{background:rgba(201,168,76,.14)}
+.ci-b{background:rgba(143,184,173,.12)}
+.ci-c{background:rgba(212,132,106,.12)}
+.cert-name{font-size:.84rem;font-weight:500;color:var(--white);line-height:1.3;margin-bottom:.2rem}
+.cert-org{font-size:.7rem;color:var(--gold);font-family:var(--mono);letter-spacing:.06em}
+
+/* EXPERIENCE */
+#experience{background:var(--ivory2)}
+.exp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1.4rem}
+.exp-card{background:var(--white);border:1px solid rgba(13,27,42,.08);border-radius:4px;padding:1.8rem;transition:all .3s;position:relative}
+.exp-card:hover{box-shadow:0 12px 40px rgba(13,27,42,.1);transform:translateY(-4px)}
+.exp-line{position:absolute;left:0;top:1.5rem;bottom:1.5rem;width:3px;background:var(--gold);border-radius:0 2px 2px 0;transform:scaleY(0);transform-origin:top;transition:transform .5s var(--ease)}
+.exp-card:hover .exp-line{transform:scaleY(1)}
+.exp-icon{font-size:1.5rem;margin-bottom:.9rem}
+.exp-role{font-family:var(--lora);font-size:1rem;font-weight:600;color:var(--navy);margin-bottom:.3rem;line-height:1.3}
+.exp-org{font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.7rem}
+.exp-desc{font-size:.83rem;font-weight:300;color:var(--stone);line-height:1.75}
+
+/* BLOG */
+#blog{background:var(--ivory)}
+.blog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1.4rem}
+.blog-card{background:var(--white);border:1px solid rgba(13,27,42,.07);border-radius:4px;padding:1.8rem;cursor:pointer;transition:all .3s var(--ease);display:flex;flex-direction:column;position:relative}
+.blog-card:hover{box-shadow:0 16px 48px rgba(13,27,42,.1);transform:translateY(-6px)}
+.b-cat{font-family:var(--mono);font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;padding:.28rem .8rem;border-radius:2px;display:inline-block;margin-bottom:1.2rem;align-self:flex-start}
+.bc-ml{background:rgba(201,168,76,.12);color:#7a5f1a}
+.bc-ux{background:rgba(212,132,106,.12);color:#8a3a22}
+.bc-pm{background:rgba(100,160,145,.12);color:#2a6155}
+.bc-c{background:rgba(100,120,200,.12);color:#2a3880}
+.blog-title{font-family:var(--lora);font-size:1rem;font-weight:600;color:var(--navy);line-height:1.45;margin-bottom:1rem;flex:1}
+.blog-cta{font-family:var(--jost);font-size:.76rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:.4rem;transition:gap .25s}
+.blog-card:hover .blog-cta{gap:.8rem}
+
+/* ARTICLE MODAL */
+.modal-overlay{position:fixed;inset:0;z-index:900;background:rgba(9,18,28,.82);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .35s var(--ease)}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal-box{position:fixed;top:50%;left:50%;transform:translate(-50%,-48%);z-index:901;width:min(760px,92vw);max-height:88vh;background:var(--white);border-radius:6px;display:flex;flex-direction:column;box-shadow:0 32px 80px rgba(9,18,28,.4);transition:transform .4s var(--ease),opacity .35s var(--ease);opacity:0;pointer-events:none}
+.modal-overlay.open .modal-box{transform:translate(-50%,-50%);opacity:1;pointer-events:all}
+.modal-header{padding:2rem 2.2rem 1.4rem;border-bottom:1px solid rgba(13,27,42,.08);flex-shrink:0;position:relative}
+.modal-close{position:absolute;top:1.2rem;right:1.4rem;width:36px;height:36px;border-radius:50%;background:rgba(13,27,42,.06);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.1rem;transition:background .2s;color:var(--navy)}
+.modal-close:hover{background:var(--gold);color:var(--white)}
+.modal-cat{font-family:var(--mono);font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;padding:.25rem .75rem;border-radius:2px;display:inline-block;margin-bottom:.9rem}
+.modal-title{font-family:var(--lora);font-size:clamp(1.3rem,3vw,1.8rem);font-weight:700;color:var(--navy);line-height:1.25;margin-bottom:.5rem}
+.modal-meta{font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;color:var(--stone);text-transform:uppercase}
+.modal-body{padding:1.8rem 2.2rem 2.2rem;overflow-y:auto;flex:1;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+.modal-body::-webkit-scrollbar{width:4px}
+.modal-body::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px}
+.modal-body p{font-size:.95rem;font-weight:300;color:#3d3830;line-height:1.95;margin-bottom:1.3rem}
+.modal-body h3{font-family:var(--lora);font-size:1.1rem;font-weight:600;color:var(--navy);margin:1.8rem 0 .7rem}
+.modal-body ul{margin-bottom:1.3rem;padding-left:1.2rem}
+.modal-body ul li{font-size:.92rem;font-weight:300;color:#3d3830;line-height:1.85;margin-bottom:.4rem;position:relative;list-style:none;padding-left:1rem}
+.modal-body ul li::before{content:'—';position:absolute;left:0;color:var(--gold);font-size:.8rem}
+.modal-body blockquote{border-left:3px solid var(--gold);padding:.8rem 1.3rem;margin:1.5rem 0;background:rgba(201,168,76,.06);border-radius:0 4px 4px 0}
+.modal-body blockquote p{margin:0;font-style:italic;color:#5a4e40}
+
+/* CONTACT */
+#contact{background:var(--navy)}
+.c-wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:6rem;align-items:start}
+.c-intro{font-size:.95rem;font-weight:300;color:rgba(255,255,255,.48);line-height:1.95;margin-bottom:2.5rem}
+.c-links{display:flex;flex-direction:column;gap:.9rem}
+.c-link{display:flex;align-items:center;gap:1.1rem;padding:1rem 1.3rem;background:rgba(255,255,255,.04);border:1px solid rgba(201,168,76,.14);border-radius:4px;transition:all .25s}
+.c-link:hover{background:rgba(201,168,76,.08);border-color:rgba(201,168,76,.5);transform:translateX(4px)}
+.c-link-ico{font-size:1.1rem;flex-shrink:0}
+.c-lbl{font-family:var(--mono);font-size:.63rem;letter-spacing:.13em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:.15rem}
+.c-val{font-size:.87rem;font-weight:500;color:var(--white)}
+.c-form{display:flex;flex-direction:column;gap:1.2rem}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.f-group{display:flex;flex-direction:column;gap:.4rem}
+.f-label{font-family:var(--jost);font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.33)}
+.f-input,.f-area{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:3px;padding:.85rem 1rem;color:var(--white);font-family:var(--jost);font-size:.88rem;transition:border-color .25s,background .25s;width:100%}
+.f-input:focus,.f-area:focus{outline:none;border-color:var(--gold);background:rgba(255,255,255,.08)}
+.f-input::placeholder,.f-area::placeholder{color:rgba(255,255,255,.18)}
+.f-area{resize:vertical;min-height:130px}
+.f-btn{display:inline-flex;align-items:center;gap:.7rem;align-self:flex-start;padding:.9rem 2.2rem;background:var(--gold);color:var(--navy);font-family:var(--jost);font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--gold);border-radius:2px;cursor:pointer;transition:all .3s}
+.f-btn:hover{background:transparent;color:var(--gold)}
+
+/* FOOTER */
+footer{background:#060e18;padding:2.5rem 5%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.f-copy{font-family:var(--mono);font-size:.7rem;letter-spacing:.07em;color:rgba(255,255,255,.25)}
+.f-copy b{color:var(--gold)}
+.f-links{display:flex;gap:1.4rem}
+.f-links a{font-family:var(--mono);font-size:.67rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.28);transition:color .2s}
+.f-links a:hover{color:var(--gold)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+
+/* RESPONSIVE */
+@media(max-width:1024px){.proj-grid{grid-template-columns:1fr 1fr}.about-grid{grid-template-columns:1fr}.portrait-wrap{display:none}}
+@media(max-width:860px){.hero-inner{grid-template-columns:1fr}.hero-panel{display:none}.edu-grid{grid-template-columns:1fr}.skills-cols{grid-template-columns:1fr}.c-wrap{grid-template-columns:1fr;gap:3rem}.f-row{grid-template-columns:1fr}.nav-links,.nav-cta{display:none}.hamburger{display:flex}}
+@media(max-width:600px){.proj-grid{grid-template-columns:1fr}.stats-row{grid-template-columns:1fr 1fr}nav{padding:1rem 4%}}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cur"></div>
+<div class="cursor-ring" id="ring"></div>
+
+<div class="mobile-menu" id="mob">
+  <a href="#home" onclick="cm()">Home</a>
+  <a href="#about" onclick="cm()">About</a>
+  <a href="#education" onclick="cm()">Education</a>
+  <a href="#skills" onclick="cm()">Skills</a>
+  <a href="#projects" onclick="cm()">Projects</a>
+  <a href="#certifications" onclick="cm()">Certifications</a>
+  <a href="#experience" onclick="cm()">Experience</a>
+  <a href="#blog" onclick="cm()">Blog</a>
+  <a href="#contact" onclick="cm()">Contact</a>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-logo"><b>Ruvini</b> Tharushika</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#certifications">Certs</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#blog">Blog</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Hire Me</a>
+  <div class="hamburger" id="ham" onclick="tm()"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-geo"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow">Open to Internship Opportunities · 2026</div>
+      <h1 class="hero-name">Ruvini<em>Tharushika</em></h1>
+      <p class="hero-role">IT (Hons) Undergraduate &nbsp;·&nbsp; University of Sri Jayewardenepura</p>
+      <div class="hero-tags">
+        <span class="hero-tag">Machine Learning</span>
+        <span class="hero-tag">UI/UX Design</span>
+        <span class="hero-tag">Project Management</span>
+        <span class="hero-tag">Research</span>
+        <span class="hero-tag">Human Resources</span>
+      </div>
+      <p class="hero-intro">A passionate IT undergraduate with strong interest in Machine Learning, UI/UX design, and Project Management. Experienced in academic research, system development, and real-world problem-solving.</p>
+      <p class="hero-location">📍 Kalutara District, Western Province, Sri Lanka</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-gold">Get In Touch &rarr;</a>
+        <a href="#projects" class="btn-ghost">View Projects</a>
+      </div>
+    </div>
+    <div class="hero-panel">
+      <div class="h-card">
+        <div class="h-lbl">University</div>
+        <div class="h-val">University of Sri Jayewardenepura</div>
+        <div class="h-sub">BA (Hons) in Information Technology · 2022–2026</div>
+      </div>
+      <div class="h-div"></div>
+      <div class="h-card">
+        <div class="h-lbl">Final Year Project</div>
+        <div class="h-val">CV Shortlisting ML Model</div>
+        <div class="h-sub">Explainable AI · Hospitality Industry · In Progress</div>
+      </div>
+      <div class="h-div"></div>
+      <div class="h-card">
+        <div class="h-lbl">A/L Achievement</div>
+        <div class="h-val">Z-Score: 1.8996</div>
+        <div class="h-sub">Economics: A &nbsp;·&nbsp; Japanese: A &nbsp;·&nbsp; IT: B</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="portrait-wrap rl">
+        <div class="portrait-corner pc-tr"></div>
+        <div class="portrait-corner pc-bl"></div>
+        <div class="portrait-box">
+ <img src="Image/profile.png" alt="Ruvini Tharushika" width="250" height="320">
+  </div>
+        <p class="portrait-cap">Ruvini Tharushika · IT Undergraduate</p>
+      </div>
+      <div class="about-body">
+        <div class="s-label reveal">About Me</div>
+        <h2 class="s-title reveal">Passionate about<br>technology &amp; <em>people</em></h2>
+        <p class="reveal">I am an IT undergraduate at the University of Sri Jayewardenepura with a strong interest in Artificial Intelligence, Data Science, UI/UX Design, and Project Management.</p>
+        <p class="reveal">I enjoy solving real-world problems using technology and have worked on multiple academic and project-based applications including machine learning research, system optimization, and web development.</p>
+        <p class="reveal">My goal is to secure an internship where I can contribute to meaningful projects, learn industry practices, and grow as a future IT professional.</p>
+        <div class="stats-row reveal">
+          <div class="stat"><div class="stat-n">7+</div><div class="stat-l">Projects</div></div>
+          <div class="stat"><div class="stat-n">10+</div><div class="stat-l">Certifications</div></div>
+          <div class="stat"><div class="stat-n">3</div><div class="stat-l">Languages</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="wrap">
+    <div class="s-label reveal">Education</div>
+    <h2 class="s-title reveal" style="color:var(--white)">Academic <em>Journey</em></h2>
+    <div class="edu-grid">
+      <div class="edu-card reveal">
+        <div class="edu-yr">Jan 2022 – Dec 2026</div>
+        <div class="edu-inst">University of Sri Jayewardenepura</div>
+        <div class="edu-deg">Bachelor of Arts (Hons) in Information Technology</div>
+        <div class="edu-note">Faculty of Technology · Currently Enrolled</div>
+      </div>
+      <div class="edu-card reveal">
+        <div class="edu-yr">Sep 2024 – Sep 2025</div>
+        <div class="edu-inst">LPEC Campus</div>
+        <div class="edu-deg">Diploma in Human Resource Management</div>
+        <div class="edu-note">HR Specialization alongside undergraduate studies</div>
+      </div>
+      <div class="edu-card reveal">
+        <div class="edu-yr">2019 – 2021 · Advanced Level</div>
+        <div class="edu-inst">Panadura Balika Maha Vidyalaya</div>
+        <div class="edu-deg">Technology Stream</div>
+        <div class="edu-note">Z-Score: 1.8996 &nbsp;·&nbsp; Economics: A &nbsp;·&nbsp; Japanese: A &nbsp;·&nbsp; IT: B</div>
+      </div>
+      <div class="edu-card reveal">
+        <div class="edu-yr">2008 – 2018 · Ordinary Level</div>
+        <div class="edu-inst">Tissa Central College</div>
+        <div class="edu-deg">Ordinary Level Certificate</div>
+        <div class="edu-note">7 A passes &nbsp;·&nbsp; 1 B pass &nbsp;·&nbsp; 1 C pass</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="wrap">
+    <div class="s-label reveal">Skills</div>
+    <h2 class="s-title reveal">Expertise &amp; <em>Capabilities</em></h2>
+    <div class="skills-cols">
+      <div>
+        <div class="sg reveal" id="sg1">
+          <div class="sg-title">💻 Technical Skills</div>
+          <div class="sk-row"><div class="sk-meta"><span>Python — ML & Data Analysis</span><span>80%</span></div><div class="sk-track"><div class="sk-bar" data-w="80"></div></div></div>
+          <div class="sk-row"><div class="sk-meta"><span>Machine Learning</span><span>75%</span></div><div class="sk-track"><div class="sk-bar" data-w="75"></div></div></div>
+          <div class="sk-row"><div class="sk-meta"><span>Figma — UI/UX Design</span><span>82%</span></div><div class="sk-track"><div class="sk-bar" data-w="82"></div></div></div>
+          <div class="sk-row"><div class="sk-meta"><span>HTML & CSS</span><span>78%</span></div><div class="sk-track"><div class="sk-bar" data-w="78"></div></div></div>
+          <div class="sk-row"><div class="sk-meta"><span>React Native</span><span>55%</span></div><div class="sk-track"><div class="sk-bar" data-w="55"></div></div></div>
+          <div class="sk-row"><div class="sk-meta"><span>Cybersecurity & Networking</span><span>62%</span></div><div class="sk-track"><div class="sk-bar" data-w="62"></div></div></div>
+        </div>
+        <div class="sg reveal" id="sg2">
+          <div class="sg-title">📊 Management Skills</div>
+          <div class="sk-row"><div class="sk-meta"><span>Project Management</span><span>85%</span></div><div class="sk-track"><div class="sk-bar" data-w="85"></div></div></div>
+          <div class="sk-row"><div class="sk-meta"><span>Agile Methodology</span><span>76%</span></div><div class="sk-track"><div class="sk-bar" data-w="76"></div></div></div>
+          <div class="sk-row"><div class="sk-meta"><span>Business Process Reengineering</span><span>72%</span></div><div class="sk-track"><div class="sk-bar" data-w="72"></div></div></div>
+          <div class="sk-row"><div class="sk-meta"><span>Research & Data Analysis</span><span>80%</span></div><div class="sk-track"><div class="sk-bar" data-w="80"></div></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="sg reveal">
+          <div class="sg-title">🤝 Soft Skills</div>
+          <div class="soft-cloud">
+            <span class="soft-pill">Communication</span><span class="soft-pill">Presentation</span>
+            <span class="soft-pill">Leadership</span><span class="soft-pill">Creativity</span>
+            <span class="soft-pill">Problem Solving</span><span class="soft-pill">Critical Thinking</span>
+            <span class="soft-pill">Time Management</span><span class="soft-pill">Teamwork</span>
+            <span class="soft-pill">Adaptability</span><span class="soft-pill">Research</span>
+          </div>
+        </div>
+        <div class="sg reveal" style="margin-top:2rem">
+          <div class="sg-title">🌐 Languages</div>
+          <div class="soft-cloud">
+            <span class="soft-pill">Sinhala — Native</span>
+            <span class="soft-pill">English — Proficient</span>
+            <span class="soft-pill">Japanese — JLPT N4</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="wrap">
+    <div class="s-label reveal">Projects</div>
+    <h2 class="s-title reveal">Selected <em>Work</em></h2>
+    <div class="proj-grid">
+      <div class="proj-card reveal"><div class="proj-num">01</div><div class="proj-date">Jul 2025 – Present · Final Year</div><div class="proj-title">CV Shortlisting ML Model</div><div class="proj-desc">Explainable machine learning model automating CV shortlisting in the hospitality industry.</div><ul class="proj-pts"><li>Dataset collection & cleaning from job portals</li><li>Feature engineering & preprocessing</li><li>Interpretable ML models with fairness focus</li></ul><div class="proj-footer"><div class="chips"><span class="chip">Python</span><span class="chip">ML</span><span class="chip">NLP</span><span class="chip">XAI</span></div><a class="proj-link" href="https://www.linkedin.com/in/ruvini-tharushika-85500b34a/details/projects/" target="_blank" rel="noopener">View <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div>
+      <div class="proj-card reveal"><div class="proj-num">02</div><div class="proj-date">Mar 2026 – Apr 2026</div><div class="proj-title">BPR Water Distribution Optimization</div><div class="proj-desc">Improved university water distribution using Business Process Reengineering.</div><ul class="proj-pts"><li>Identified inefficiencies in manual system</li><li>Applied TQM, PDCA cycle & KPI analysis</li><li>Reduced error rate from 100% → 8%</li></ul><div class="proj-footer"><div class="chips"><span class="chip">BPR</span><span class="chip">TQM</span><span class="chip">PDCA</span></div><a class="proj-link" href="https://www.linkedin.com/in/ruvini-tharushika-85500b34a/details/projects/" target="_blank" rel="noopener">View <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div>
+      <div class="proj-card reveal"><div class="proj-num">03</div><div class="proj-date">Sep 2025 – Oct 2025</div><div class="proj-title">Smart Grocery & Meal Planner App</div><div class="proj-desc">Mobile app UI/UX prototype with complete user research and design process in Figma.</div><ul class="proj-pts"><li>User research & interviews</li><li>Low & high fidelity prototypes</li><li>Improved usability & accessibility</li></ul><div class="proj-footer"><div class="chips"><span class="chip">Figma</span><span class="chip">UI/UX</span><span class="chip">Prototype</span></div><a class="proj-link" href="https://www.linkedin.com/in/ruvini-tharushika-85500b34a/details/projects/" target="_blank" rel="noopener">View <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div>
+      <div class="proj-card reveal"><div class="proj-num">04</div><div class="proj-date">Mar 2026 – Apr 2026</div><div class="proj-title">PillowAura E-Commerce Website</div><div class="proj-desc">Online store for customized pillowcases with full commerce functionality and marketing model.</div><ul class="proj-pts"><li>Product listing, cart & checkout system</li><li>Responsive UI design</li><li>Marketing & revenue model integration</li></ul><div class="proj-footer"><div class="chips"><span class="chip">Web Dev</span><span class="chip">E-Commerce</span></div><a class="proj-link" href="https://www.linkedin.com/in/ruvini-tharushika-85500b34a/details/projects/" target="_blank" rel="noopener">View <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div>
+      <div class="proj-card reveal"><div class="proj-num">05</div><div class="proj-date">Feb 2025 – Mar 2025</div><div class="proj-title">ML Mental Health Study</div><div class="proj-desc">Analyzed student stress using ML clustering techniques to provide actionable mental health insights.</div><ul class="proj-pts"><li>K-Means, DBSCAN, Hierarchical clustering</li><li>EDA and data visualization</li><li>Actionable mental health recommendations</li></ul><div class="proj-footer"><div class="chips"><span class="chip">Python</span><span class="chip">Clustering</span><span class="chip">EDA</span></div><a class="proj-link" href="https://www.linkedin.com/in/ruvini-tharushika-85500b34a/details/projects/" target="_blank" rel="noopener">View <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div>
+      <div class="proj-card reveal"><div class="proj-num">06</div><div class="proj-date">Apr 2025 – May 2025</div><div class="proj-title">BMI Calculator App</div><div class="proj-desc">React Native mobile application for BMI calculation with tracking history and clean UI.</div><ul class="proj-pts"><li>Cross-platform mobile application</li><li>BMI calculation & history tracking</li><li>Clean, minimal UI design</li></ul><div class="proj-footer"><div class="chips"><span class="chip">React Native</span><span class="chip">Mobile</span></div><a class="proj-link" href="https://www.linkedin.com/in/ruvini-tharushika-85500b34a/details/projects/" target="_blank" rel="noopener">View <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div>
+      <div class="proj-card reveal"><div class="proj-num">07</div><div class="proj-date">Oct 2025 – Jan 2026</div><div class="proj-title">Floral Tint Lip Balm — Entrepreneurship</div><div class="proj-desc">End-to-end entrepreneurship project from market research to complete marketing strategy.</div><ul class="proj-pts"><li>Market research & competitor analysis</li><li>Branding and product design</li><li>Marketing strategy planning</li></ul><div class="proj-footer"><div class="chips"><span class="chip">Entrepreneurship</span><span class="chip">Branding</span><span class="chip">Marketing</span></div><a class="proj-link" href="https://www.linkedin.com/in/ruvini-tharushika-85500b34a/details/projects/" target="_blank" rel="noopener">View <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div>
+    </div>
+    <div class="proj-all-wrap reveal">
+      <a class="proj-all-btn" href="https://www.linkedin.com/in/ruvini-tharushika-85500b34a/details/projects/" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        View All Projects on LinkedIn
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="wrap">
+    <div class="s-label reveal">Credentials</div>
+    <h2 class="s-title reveal" style="color:var(--white)">Certifications &amp; <em>Badges</em></h2>
+    <div class="cert-sh reveal">🤖 Data, AI & Security</div>
+    <div class="cert-grid reveal">
+      <div class="cert-card"><div class="cert-ico ci-a">🧠</div><div><div class="cert-name">Introduction to Machine Learning</div><div class="cert-org">Alison</div></div></div>
+      <div class="cert-card"><div class="cert-ico ci-c">🔐</div><div><div class="cert-name">Ethical Hacker</div><div class="cert-org">Cisco</div></div></div>
+      <div class="cert-card"><div class="cert-ico ci-c">🛡️</div><div><div class="cert-name">Cybersecurity Introduction</div><div class="cert-org">Cisco</div></div></div>
+    </div>
+    <div class="cert-sh reveal">📋 Project Management</div>
+    <div class="cert-grid reveal">
+      <div class="cert-card"><div class="cert-ico ci-b">🔄</div><div><div class="cert-name">Agile Project Management</div><div class="cert-org">Alison</div></div></div>
+      <div class="cert-card"><div class="cert-ico ci-b">📌</div><div><div class="cert-name">Project Management Foundation</div><div class="cert-org">Alison</div></div></div>
+    </div>
+    <div class="cert-sh reveal">💻 Web & Networking</div>
+    <div class="cert-grid reveal">
+      <div class="cert-card"><div class="cert-ico ci-a">🌐</div><div><div class="cert-name">HTML & CSS</div><div class="cert-org">Sololearn</div></div></div>
+      <div class="cert-card"><div class="cert-ico ci-c">🖧</div><div><div class="cert-name">Networking — Packet Tracer</div><div class="cert-org">Cisco</div></div></div>
+    </div>
+    <div class="cert-sh reveal">🌏 Languages</div>
+    <div class="cert-grid reveal">
+      <div class="cert-card"><div class="cert-ico ci-a">🇯🇵</div><div><div class="cert-name">JLPT N5 & N4</div><div class="cert-org">Japan Foundation</div></div></div>
+      <div class="cert-card"><div class="cert-ico ci-b">🇬🇧</div><div><div class="cert-name">English Certification</div><div class="cert-org">British Council</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="wrap">
+    <div class="s-label reveal">Experience</div>
+    <h2 class="s-title reveal">Leadership &amp; <em>Activities</em></h2>
+    <div class="exp-grid">
+      <div class="exp-card reveal"><div class="exp-line"></div><div class="exp-icon">🎪</div><div class="exp-role">Crew Member & Coordinator</div><div class="exp-org">Elevate 1.0</div><div class="exp-desc">Managed registration, coordination, and logistics for the university tech event.</div></div>
+      <div class="exp-card reveal"><div class="exp-line"></div><div class="exp-icon">🎤</div><div class="exp-role">Crew Member & Host</div><div class="exp-org">Elevate 2.0</div><div class="exp-desc">Event management and on-stage hosting — managed flow and audience engagement.</div></div>
+      <div class="exp-card reveal"><div class="exp-line"></div><div class="exp-icon">🇯🇵</div><div class="exp-role">Volunteer Japanese Tutor</div><div class="exp-org">Community Teaching</div><div class="exp-desc">Taught Japanese language to students, leveraging JLPT N4 proficiency.</div></div>
+      <div class="exp-card reveal"><div class="exp-line"></div><div class="exp-icon">✍️</div><div class="exp-role">Magazine Contributor</div><div class="exp-org">Anuula — University Magazine</div><div class="exp-desc">Contributed articles and written content to the university's official student publication.</div></div>
+      <div class="exp-card reveal"><div class="exp-line"></div><div class="exp-icon">🖥️</div><div class="exp-role">IT Seminar Facilitator</div><div class="exp-org">A/L Student Outreach</div><div class="exp-desc">Conducted IT awareness seminar covering career paths in information technology.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ARTICLE MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal-box" id="modalBox">
+    <div class="modal-header">
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+      <div class="modal-cat" id="mCat"></div>
+      <h2 class="modal-title" id="mTitle"></h2>
+      <div class="modal-meta" id="mMeta"></div>
+    </div>
+    <div class="modal-body" id="mBody"></div>
+  </div>
+</div>
+
+<!-- BLOG -->
+<section id="blog">
+  <div class="wrap">
+    <div class="s-label reveal">Writing</div>
+    <h2 class="s-title reveal">Thoughts &amp; <em>Insights</em></h2>
+    <div class="blog-grid">
+      <div class="blog-card reveal" onclick="openArticle('ml1')">
+        <span class="b-cat bc-ml">Machine Learning</span>
+        <div class="blog-title">How Clustering Helps Understand Student Mental Health</div>
+        <div class="blog-cta">Read Article <span>→</span></div>
+      </div>
+      <div class="blog-card reveal" onclick="openArticle('ml2')">
+        <span class="b-cat bc-ml">Machine Learning</span>
+        <div class="blog-title">Why Explainable AI Matters in Recruitment Systems</div>
+        <div class="blog-cta">Read Article <span>→</span></div>
+      </div>
+      <div class="blog-card reveal" onclick="openArticle('ux1')">
+        <span class="b-cat bc-ux">UI/UX Design</span>
+        <div class="blog-title">My Design Process: From Research to Prototype</div>
+        <div class="blog-cta">Read Article <span>→</span></div>
+      </div>
+      <div class="blog-card reveal" onclick="openArticle('ux2')">
+        <span class="b-cat bc-ux">UI/UX Design</span>
+        <div class="blog-title">Why Good UX Directly Improves User Satisfaction</div>
+        <div class="blog-cta">Read Article <span>→</span></div>
+      </div>
+      <div class="blog-card reveal" onclick="openArticle('pm1')">
+        <span class="b-cat bc-pm">Project Management</span>
+        <div class="blog-title">Lessons Learned from My BPR Project</div>
+        <div class="blog-cta">Read Article <span>→</span></div>
+      </div>
+      <div class="blog-card reveal" onclick="openArticle('pm2')">
+        <span class="b-cat bc-pm">Project Management</span>
+        <div class="blog-title">Agile Methodology in Student Projects</div>
+        <div class="blog-cta">Read Article <span>→</span></div>
+      </div>
+      <div class="blog-card reveal" onclick="openArticle('c1')">
+        <span class="b-cat bc-c">Career</span>
+        <div class="blog-title">My Journey as an IT Undergraduate in Sri Lanka</div>
+        <div class="blog-cta">Read Article <span>→</span></div>
+      </div>
+      <div class="blog-card reveal" onclick="openArticle('c2')">
+        <span class="b-cat bc-c">Career</span>
+        <div class="blog-title">Key Skills for IT Internships in 2026</div>
+        <div class="blog-cta">Read Article <span>→</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="c-wrap">
+      <div class="reveal">
+        <div class="s-label">Contact</div>
+        <h2 class="s-title" style="color:var(--white)">Let's <em>Connect</em></h2>
+        <p class="c-intro">I am actively seeking internship opportunities in software companies. Feel free to reach out — I would love to discuss how I can contribute to your team.</p>
+        <div class="c-links">
+          <a href="mailto:ruvinit7@gmail.com" class="c-link"><span class="c-link-ico">✉️</span><div><span class="c-lbl">Email</span><span class="c-val">ruvinit7@gmail.com</span></div></a>
+          <a href="tel:+94702921545" class="c-link"><span class="c-link-ico">📞</span><div><span class="c-lbl">Phone</span><span class="c-val">070-2921545</span></div></a>
+          <a href="https://www.linkedin.com/in/ruvini-tharushika-85500b34a/" target="_blank" class="c-link"><span class="c-link-ico">💼</span><div><span class="c-lbl">LinkedIn</span><span class="c-val">Ruvini Tharushika</span></div></a>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="c-form">
+          <div class="f-row">
+            <div class="f-group"><label class="f-label">Full Name</label><input class="f-input" type="text" placeholder="Your name"/></div>
+            <div class="f-group"><label class="f-label">Email Address</label><input class="f-input" type="email" placeholder="your@email.com"/></div>
+          </div>
+          <div class="f-group"><label class="f-label">Subject</label><input class="f-input" type="text" placeholder="Internship opportunity / Inquiry"/></div>
+          <div class="f-group"><label class="f-label">Message</label><textarea class="f-area" placeholder="Tell me about the role or project…"></textarea></div>
+          <button class="f-btn" onclick="sendMsg(this)">Send Message &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-copy">© 2026 <b>Ruvini Tharushika</b>. All rights reserved.</div>
+  <div class="f-links">
+    <a href="mailto:ruvinit7@gmail.com">Email</a>
+    <a href="https://www.linkedin.com/in/ruvini-tharushika-85500b34a/" target="_blank" rel="noopener">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display:inline;vertical-align:middle;margin-right:4px"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn
+    </a>
+    <a href="https://github.com/" target="_blank" rel="noopener">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display:inline;vertical-align:middle;margin-right:4px"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>GitHub
+    </a>
+    <a href="#home">Back to Top ↑</a>
+  </div>
+</footer>
+
+<script>
+/* Cursor */
+const cur=document.getElementById('cur'),ring=document.getElementById('ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+(function animR(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animR)})();
+document.querySelectorAll('a,button,.proj-card,.blog-card,.exp-card,.cert-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.width='18px';cur.style.height='18px'});
+  el.addEventListener('mouseleave',()=>{cur.style.width='10px';cur.style.height='10px'});
+});
+
+/* Nav */
+const navEl=document.getElementById('nav');
+window.addEventListener('scroll',()=>navEl.classList.toggle('solid',scrollY>60));
+
+/* Mobile menu */
+const mob=document.getElementById('mob');
+function tm(){mob.classList.toggle('open')}
+function cm(){mob.classList.remove('open')}
+
+/* Scroll reveal */
+const ro=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('in'),i*65);ro.unobserve(e.target)}});
+},{threshold:.1});
+document.querySelectorAll('.reveal,.rl').forEach(el=>ro.observe(el));
+
+/* Skill bars */
+const so=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('.sk-bar').forEach(b=>b.style.width=b.dataset.w+'%');so.unobserve(e.target)}});
+},{threshold:.3});
+document.querySelectorAll('.sg').forEach(el=>so.observe(el));
+
+/* Contact send */
+function sendMsg(btn){
+  const o=btn.innerHTML;
+  btn.innerHTML='✓ Message Sent';btn.style.background='#4a9c6f';btn.style.borderColor='#4a9c6f';
+  setTimeout(()=>{btn.innerHTML=o;btn.style.background='';btn.style.borderColor=''},3000);
+}
+
+/* Active nav */
+const secs=document.querySelectorAll('section'),nas=document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',()=>{
+  let c='';
+  secs.forEach(s=>{if(scrollY>=s.offsetTop-140)c=s.id});
+  nas.forEach(a=>a.style.color=a.getAttribute('href')==='#'+c?'var(--gold2)':'');
+});
+
+/* ── ARTICLE DATA ── */
+const articles = {
+  ml1: {
+    cat:'Machine Learning', catClass:'bc-ml',
+    title:'How Clustering Helps Understand Student Mental Health',
+    meta:'By Ruvini Tharushika &nbsp;·&nbsp; Machine Learning &nbsp;·&nbsp; Feb 2025',
+    body:`
+      <p>Mental health among university students has become a pressing concern worldwide, and Sri Lanka is no exception. During my research project, I explored whether unsupervised machine learning — specifically clustering — could reveal meaningful patterns in student stress levels without any prior labeling of the data.</p>
+      <h3>Why Clustering?</h3>
+      <p>Traditional mental health studies often rely on self-reported questionnaires with predefined categories. Clustering allows us to let the data speak for itself. Rather than assuming students fall into "stressed" or "not stressed" buckets, algorithms like K-Means and DBSCAN discover natural groupings based on academic workload, sleep hours, social engagement, and lifestyle habits.</p>
+      <h3>What We Found</h3>
+      <p>After applying K-Means, DBSCAN, and Hierarchical Clustering to survey data collected from undergraduates, three distinct student profiles emerged:</p>
+      <ul>
+        <li>High performers under chronic stress — academically strong but sleep-deprived</li>
+        <li>Socially active low-stress group — moderate academic performance, strong peer support</li>
+        <li>At-risk isolated group — poor academic results, low social interaction, high anxiety indicators</li>
+      </ul>
+      <h3>Key Takeaway</h3>
+      <blockquote><p>"The most at-risk students are often invisible to traditional reporting systems — clustering makes them visible."</p></blockquote>
+      <p>Exploratory Data Analysis (EDA) was critical before clustering. Visualizing correlations between variables like GPA, hours of sleep, and extracurricular activity helped me choose the right number of clusters and validate results. Silhouette scores were used to measure cluster quality.</p>
+      <h3>Implications for Universities</h3>
+      <p>These findings suggest universities could use anonymized student data to proactively identify at-risk groups and offer targeted counselling resources — before students reach a crisis point. Data-driven mental health support is not just possible; it's actionable.</p>
+    `
+  },
+  ml2: {
+    cat:'Machine Learning', catClass:'bc-ml',
+    title:'Why Explainable AI Matters in Recruitment Systems',
+    meta:'By Ruvini Tharushika &nbsp;·&nbsp; Machine Learning &nbsp;·&nbsp; Oct 2025',
+    body:`
+      <p>My final year project focuses on automating CV shortlisting in the hospitality industry using machine learning. But building an accurate model was only half the challenge — the other half was making it explainable. This article explains why transparency in AI recruitment tools is not optional; it is essential.</p>
+      <h3>The Problem with Black-Box Models</h3>
+      <p>A recruiter who receives a shortlist generated by an AI model will naturally ask: "Why was this candidate selected?" If the model cannot answer that question clearly, it erodes trust — and rightfully so. Black-box models, despite their accuracy, cannot justify their decisions in human terms.</p>
+      <h3>Explainability Techniques I Used</h3>
+      <ul>
+        <li><strong>SHAP (SHapley Additive exPlanations)</strong> — to show the contribution of each feature to individual predictions</li>
+        <li><strong>Feature Importance Charts</strong> — to rank which CV attributes most influenced shortlisting decisions</li>
+        <li><strong>Decision Trees as baseline</strong> — inherently interpretable models used for comparison</li>
+      </ul>
+      <h3>Fairness and Bias</h3>
+      <p>Explainability also enables fairness audits. By examining which features drive decisions, we can detect if protected attributes such as name, gender indicators, or nationality are indirectly influencing outcomes. This is especially important in the hospitality sector, which values diversity.</p>
+      <blockquote><p>"An AI that cannot explain itself is an AI that cannot be trusted with people's careers."</p></blockquote>
+      <h3>Lessons Learned</h3>
+      <p>Building an explainable CV shortlisting model taught me that technical accuracy and human accountability must go hand in hand. The best AI tools are not the most complex — they are the most trustworthy.</p>
+    `
+  },
+  ux1: {
+    cat:'UI/UX Design', catClass:'bc-ux',
+    title:'My Design Process: From Research to Prototype',
+    meta:'By Ruvini Tharushika &nbsp;·&nbsp; UI/UX Design &nbsp;·&nbsp; Oct 2025',
+    body:`
+      <p>When I designed the Smart Grocery & Meal Planner App as part of my coursework, I followed a structured UX design process from start to finish. This article walks through each stage and the decisions I made along the way.</p>
+      <h3>Stage 1 — Empathise & Research</h3>
+      <p>Before opening Figma, I spent time understanding users. I conducted five informal interviews with university students about their grocery shopping habits and meal planning struggles. Key pain points: forgetting ingredients, wasting food, and lack of meal variety inspiration.</p>
+      <h3>Stage 2 — Define the Problem</h3>
+      <p>Based on research, I defined the core user problem: <em>"Students need a simple way to plan meals and generate shopping lists that reduces waste and saves time."</em> This single statement guided every design decision that followed.</p>
+      <h3>Stage 3 — Ideate & Sketch</h3>
+      <p>I sketched rough wireframes on paper first — yes, paper. Low-fidelity sketches help you move fast without getting attached to visual details too early. I explored three different navigation structures before settling on a bottom tab bar.</p>
+      <h3>Stage 4 — Low-Fidelity Prototyping in Figma</h3>
+      <ul>
+        <li>Grayscale wireframes for all key screens</li>
+        <li>Basic interactions using Figma prototype mode</li>
+        <li>User flow testing with two classmates</li>
+      </ul>
+      <h3>Stage 5 — High-Fidelity Design</h3>
+      <p>After validating the flow, I applied the visual design: a fresh green and white palette, rounded cards, and large tap targets for mobile accessibility. Typography used a clear hierarchy — large headings, readable body text, and small labels.</p>
+      <blockquote><p>"Good design is not how it looks — it is how well it solves the problem."</p></blockquote>
+      <h3>What I Learned</h3>
+      <p>The most valuable lesson was that iteration is not failure — it is the process. Every round of feedback made the design stronger, clearer, and more useful.</p>
+    `
+  },
+  ux2: {
+    cat:'UI/UX Design', catClass:'bc-ux',
+    title:'Why Good UX Directly Improves User Satisfaction',
+    meta:'By Ruvini Tharushika &nbsp;·&nbsp; UI/UX Design &nbsp;·&nbsp; Nov 2025',
+    body:`
+      <p>We have all encountered an app that frustrated us — buttons in the wrong place, confusing navigation, text too small to read. That frustration is the result of poor UX. Conversely, when an app feels effortless, that is the result of intentional, user-centered design.</p>
+      <h3>What UX Actually Means</h3>
+      <p>UX (User Experience) encompasses every interaction a person has with a product. It is not just about aesthetics — it includes usability, accessibility, information architecture, and the emotional response a user feels throughout their journey. A beautiful app with confusing navigation has bad UX.</p>
+      <h3>The Business Case for Good UX</h3>
+      <ul>
+        <li>Reduced user drop-off and abandonment rates</li>
+        <li>Higher task completion rates and fewer support tickets</li>
+        <li>Greater user loyalty and positive word-of-mouth</li>
+        <li>Lower development costs — fixing UX issues early is far cheaper than after launch</li>
+      </ul>
+      <h3>Accessibility is Not Optional</h3>
+      <p>Good UX includes designing for all users, including those with visual, motor, or cognitive differences. During my Figma project, I ensured sufficient colour contrast ratios, adequate tap target sizes, and clear label text — small choices that make a significant difference.</p>
+      <blockquote><p>"Accessibility is not a feature. It is a responsibility."</p></blockquote>
+      <h3>My Takeaway as a Designer</h3>
+      <p>Every design decision I make — colour, typography, spacing, interaction — has a direct impact on how a user feels. That responsibility is what makes UI/UX design both challenging and deeply rewarding.</p>
+    `
+  },
+  pm1: {
+    cat:'Project Management', catClass:'bc-pm',
+    title:'Lessons Learned from My BPR Project',
+    meta:'By Ruvini Tharushika &nbsp;·&nbsp; Project Management &nbsp;·&nbsp; Apr 2026',
+    body:`
+      <p>Business Process Reengineering (BPR) is one of the most impactful methodologies in management, and I had the opportunity to apply it to a real-world problem: the water distribution system at our university. Here is what I learned.</p>
+      <h3>What is BPR?</h3>
+      <p>BPR involves fundamentally rethinking and redesigning business processes to achieve dramatic improvements in performance. Unlike incremental improvement, BPR asks: "If we were starting from scratch, how would we design this process?" It is radical, and that is precisely its power.</p>
+      <h3>The Problem We Identified</h3>
+      <p>The university's water distribution was managed manually with paper records, phone calls for reporting leaks, and no data tracking. The error rate was approximately 100% — meaning nearly every process step had at least one failure point. Water waste, delayed repairs, and staff confusion were chronic issues.</p>
+      <h3>Our Approach</h3>
+      <ul>
+        <li>Process mapping — documenting the existing "As-Is" process in detail</li>
+        <li>Root cause analysis — identifying where and why failures occurred</li>
+        <li>TQM principles — embedding quality into every step of the new process</li>
+        <li>PDCA Cycle — Plan, Do, Check, Act framework for structured improvement</li>
+        <li>KPI definition — establishing measurable targets for the redesigned process</li>
+      </ul>
+      <h3>The Result</h3>
+      <blockquote><p>"We reduced the process error rate from 100% to 8% — a transformation, not just an improvement."</p></blockquote>
+      <p>The redesigned workflow introduced a digital logging system, clear escalation paths for issues, and scheduled maintenance checks. The improvement was not just theoretical — it was measurable.</p>
+      <h3>What BPR Taught Me</h3>
+      <p>The most important lesson was to challenge assumptions. Every "that's how we've always done it" statement is an invitation to ask why — and often, the honest answer reveals an opportunity for transformation.</p>
+    `
+  },
+  pm2: {
+    cat:'Project Management', catClass:'bc-pm',
+    title:'Agile Methodology in Student Projects',
+    meta:'By Ruvini Tharushika &nbsp;·&nbsp; Project Management &nbsp;·&nbsp; Mar 2026',
+    body:`
+      <p>Agile is often described as a methodology for software teams in large companies. But as a student who has applied Agile principles to academic group projects, I can say with confidence: Agile works brilliantly in student contexts, and it changes how you work.</p>
+      <h3>The Core Agile Mindset</h3>
+      <p>Agile prioritises individuals and interactions, working deliverables, customer collaboration, and responding to change — over rigid processes and documentation. For students, this means focusing on getting things done iteratively rather than planning everything upfront only to find the plan was wrong.</p>
+      <h3>How I Applied Agile in Group Projects</h3>
+      <ul>
+        <li><strong>Sprints</strong> — Breaking each project into 1-week focused work periods with defined deliverables</li>
+        <li><strong>Daily standups</strong> — 10-minute WhatsApp voice calls: what did you do, what's next, any blockers?</li>
+        <li><strong>Kanban board</strong> — Using Trello to track To Do / In Progress / Done for each task</li>
+        <li><strong>Retrospectives</strong> — After each sprint, we asked: what went well, what didn't, what do we change?</li>
+      </ul>
+      <h3>Why It Works for Students</h3>
+      <p>University project timelines are short and requirements often change — a supervisor gives feedback, a dataset doesn't work as expected, a team member gets sick. Agile's flexibility makes it far better suited to this reality than a traditional waterfall plan.</p>
+      <blockquote><p>"Agile is not about moving fast and breaking things. It is about adapting intelligently to what you learn."</p></blockquote>
+      <h3>My Recommendation</h3>
+      <p>Even if your project is not "software", try Agile. Whether it's a research paper, a design project, or a business case study — the iterative mindset, short feedback loops, and team accountability principles make any project stronger.</p>
+    `
+  },
+  c1: {
+    cat:'Career', catClass:'bc-c',
+    title:'My Journey as an IT Undergraduate in Sri Lanka',
+    meta:'By Ruvini Tharushika &nbsp;·&nbsp; Career &nbsp;·&nbsp; Jan 2026',
+    body:`
+      <p>When I first enrolled at the University of Sri Jayewardenepura's Faculty of Technology in 2022, I had a general interest in technology but no clear specialization. Four years later, I have worked on machine learning research, designed mobile apps, reengineered business processes, and am now seeking my first industry internship. This is my story.</p>
+      <h3>Starting Without a Map</h3>
+      <p>The first year of an IT degree can feel overwhelming. Suddenly you are studying programming, mathematics, networking, and databases simultaneously. I struggled initially to see how these puzzle pieces fit together. What helped me was curiosity — I said yes to every academic project and co-curricular opportunity that came my way.</p>
+      <h3>Discovering Machine Learning</h3>
+      <p>My turning point came in my second year when I encountered a machine learning module. Something clicked. The idea that data could reveal patterns invisible to the human eye — and that those patterns could solve real-world problems — fascinated me deeply. I pursued every opportunity to go deeper: online certifications, personal projects, and eventually my final year research.</p>
+      <h3>Building Beyond the Classroom</h3>
+      <ul>
+        <li>Hosting and coordinating university events (Elevate 1.0 and 2.0)</li>
+        <li>Teaching Japanese as a volunteer tutor</li>
+        <li>Contributing to the university magazine, Anuula</li>
+        <li>Completing a Diploma in Human Resource Management alongside my degree</li>
+      </ul>
+      <blockquote><p>"Technical skills open the door. Everything else — communication, leadership, curiosity — determines how far you go once inside."</p></blockquote>
+      <h3>What's Next</h3>
+      <p>I am actively seeking an internship where I can apply my technical skills in a professional environment, contribute meaningfully to a team, and continue growing as an IT professional. If you are reading this and think I might be a good fit for your organisation, I would love to connect.</p>
+    `
+  },
+  c2: {
+    cat:'Career', catClass:'bc-c',
+    title:'Key Skills for IT Internships in 2026',
+    meta:'By Ruvini Tharushika &nbsp;·&nbsp; Career &nbsp;·&nbsp; Feb 2026',
+    body:`
+      <p>Securing an IT internship in 2026 is more competitive than ever — but also more achievable than ever, if you know what companies are actually looking for. Based on my research, conversations with seniors, and job posting analysis, here are the skills that matter most right now.</p>
+      <h3>1. Python — The Non-Negotiable</h3>
+      <p>Whether you are applying for a data, development, or automation role, Python proficiency is expected. You do not need to be an expert, but you should be comfortable with core libraries, writing clean readable code, and solving problems without copying Stack Overflow blindly.</p>
+      <h3>2. Understanding of AI/ML Concepts</h3>
+      <p>Even if the role is not explicitly ML-focused, understanding the basics — what training data is, what a model does, what overfitting means — sets you apart. Companies increasingly integrate AI into every product, and interns who understand AI fundamentals are genuinely valuable.</p>
+      <h3>3. UI/UX Awareness</h3>
+      <ul>
+        <li>Ability to prototype in Figma or similar tools</li>
+        <li>Understanding of user-centered design principles</li>
+        <li>Basic knowledge of accessibility standards</li>
+      </ul>
+      <h3>4. Communication — More Important Than You Think</h3>
+      <p>Technical ability gets your CV shortlisted. Communication ability gets you hired and promoted. Interns who can explain their work clearly to non-technical stakeholders, ask good questions, and present ideas confidently are remembered — and brought back.</p>
+      <blockquote><p>"The intern who can code and communicate is worth ten who can only do one."</p></blockquote>
+      <h3>5. Genuine Curiosity</h3>
+      <p>This one cannot be faked. Companies want interns who ask "why does this work this way?" and "could we do this better?" Curiosity drives learning, and learning drives value. Bring real questions to your interview and your first day on the job.</p>
+      <h3>Final Thought</h3>
+      <p>You do not need to have mastered all of these. Internships exist precisely so you can learn. Focus on building genuine competence in two or three of these areas, and demonstrate honest enthusiasm for the rest. That combination is more powerful than any certification list.</p>
+    `
+  }
+};
+
+/* ── MODAL FUNCTIONS ── */
+function openArticle(id) {
+  const a = articles[id];
+  if (!a) return;
+  document.getElementById('mCat').className = 'modal-cat ' + a.catClass;
+  document.getElementById('mCat').textContent = a.cat;
+  document.getElementById('mTitle').textContent = a.title;
+  document.getElementById('mMeta').innerHTML = a.meta;
+  document.getElementById('mBody').innerHTML = a.body;
+  document.getElementById('mBody').scrollTop = 0;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(e) {
+  if (e && e.target !== document.getElementById('modalOverlay') && !e.target.classList.contains('modal-close')) return;
+  if (e && e.currentTarget && e.target.id !== 'modalOverlay') return;
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { document.getElementById('modalOverlay').classList.remove('open'); document.body.style.overflow = ''; }});
+document.querySelector('.modal-close').addEventListener('click', () => { document.getElementById('modalOverlay').classList.remove('open'); document.body.style.overflow = ''; });
+document.getElementById('modalOverlay').addEventListener('click', function(e){ if(e.target === this){ this.classList.remove('open'); document.body.style.overflow=''; }});
+</script>
+</body>
+</html>
